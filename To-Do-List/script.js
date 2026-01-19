@@ -3,19 +3,9 @@ const input = document.querySelector("#myInput")
 const list = document.querySelector("#myUL");
 const noTasks = document.querySelector("#noTasks");
 const clearButton = document.querySelector("#clearTasks");
+
 //create tasks array
 const tasks = [];
-
-function deleteTask() {
-    console.log("del");
-}
-
-function completeTask() {
-    console.log("complete");
-    const div = this.parentElement;
-    tasks.completed = true;
-    console.log(tasks);
-}
 
 //create add task function
 button.addEventListener("click", function(){
@@ -32,21 +22,16 @@ button.addEventListener("click", function(){
     list.appendChild(li);
 
     //display delete button
-    const deleteButton = document.createElement("button");
+    const deleteButton = document.createElement("span");
     deleteButton.innerText = "X";
-    deleteButton.addEventListener("click", deleteTask);
     li.appendChild(deleteButton);
-
-    //display complete button
-    const completeButton = document.createElement("button");
-    completeButton.innerText = "✓";
-    completeButton.addEventListener("click", completeTask);
-    li.appendChild(completeButton);
 
     //push to array
     tasks.push(taskObject);
     //clear input
     input.value = "";
+    //save to local storage
+    saveData();
     console.log(tasks);
 
     //remove no tasks div
@@ -66,3 +51,24 @@ if (tasks.length == 0){
         noTasks.remove();
     }
 
+list.addEventListener("click", function(e){
+    if(e.target.tagName === "LI"){
+        e.target.classList.toggle("checked");
+        saveData();
+    } else if(e.target.tagName === "SPAN"){
+        e.target.parentElement.remove();
+        saveData();
+    }
+}, false);
+
+//function to save data to local storage
+function saveData(){
+    localStorage.setItem("data", list.innerHTML);
+}
+
+//function to retrieve data from local storage
+function showTasks(){
+    list.innerHTML = localStorage.getItem("data");
+}
+
+showTasks();
