@@ -1,7 +1,108 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family:"Courgette", cursive;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: #023535;
+    background: linear-gradient(180deg,rgba(2, 53, 53, 1) 1%, rgba(1, 89, 88, 1) 50%, rgba(250, 207, 206, 1) 100%);
+    padding: 10px;
+}
+
+.header {
+    width: 100%;
+    max-width: 540px;
+    background-color: #FACFCE;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -4px 0px inset;
+}
+
+.header h2 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.header img {
+    height: 20px;
+    width: 20px;
+    margin-left: 10px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 16px 50px;
+    background: #23606E;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+ul li {
+    list-style: none;
+    font-size: 18px;
+    padding: 16px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    box-shadow: #23606E 3px 10px 10px -8px;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+ul li::before {
+    content: '';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    background-image: url(icons/sparkles.png);
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+}
+
+ul li.checked {
+    color: black;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+}
+
+ul li.checked::before {
+    background-image: url(icons/sparkles-filled.png);
+}
+
 ul li span {
     position: absolute;
     right: 0;
-    top: 5px;
+    top: 10px;
     width: 40px;
     height: 40px;
     font-size: 22px;

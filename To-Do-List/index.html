@@ -5,22 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
     <link rel="stylesheet" href="style.css">
-    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&display=swap" rel="stylesheet">
+
 </head>
 <body>
-    <div id = "myDiv" class = "header">
-        <h2>To Do List</h2>
-        <input type = "text" id = "myInput" placeholder = "Input task here">
-        <button id = "addBtn">Add</button>
+    <div class="container">
+        <div id = "myDiv" class = "header">
+            <h2>To Do List <img src = "icons/trophy-star.png"></h2>
+            <div class = "row">
+                <input type = "text" id = "myInput" placeholder = "Input task here">
+                <button id = "addBtn">Add</button>
+            </div>    
+        
+
+        <ul id = "myUL">
+            <div id ="taskList"></div>
+        </ul>
+        </div>
     </div>
-
-    <div id = "noTasks"></div>
-    <ul id = "myUL">
-        <div id ="taskList"></div>
-    </ul>
-
-    <button id = "clearTasks">Clear Tasks</button>
-    
     <script src="script.js"></script>
 </body>
 </html>

@@ -2,61 +2,65 @@ const button = document.querySelector("#addBtn");
 const input = document.querySelector("#myInput")
 const list = document.querySelector("#myUL");
 const noTasks = document.querySelector("#noTasks");
-const clearButton = document.querySelector("#clearTasks");
 
-//create tasks array
-const tasks = [];
+//function to grab and display input date
+function inputData() {
+    //check if user has input a value
+    if (input.value.trim().length === 0) {
+        //display an alert if no value is entered
+        alert("No task entered");
+        //remove any white space from input box
+        input.value = "";
+        //reselect the input box
+        input.focus();
+    } else {
+        //create an <li> to display the task
+        const li = document.createElement("li");
+        //assign the input data to the <li>
+        li.textContent = input.value;
+        //add the task to the end of the list
+        list.appendChild(li);
 
-//create add task function
-button.addEventListener("click", function(){
+        //create delete button as a <span>
+        const deleteButton = document.createElement("span");
+        //display an X to act as the delete button
+        deleteButton.innerText = "X";
+        //add the delete button to the end of the list
+        li.appendChild(deleteButton);
 
-    const taskObject = {
-        id: tasks.length,
-        taskName: input.value,
-        completed: false
-    };
-
-    //display tasks
-    const li = document.createElement("li");
-    li.textContent = taskObject.taskName;
-    list.appendChild(li);
-
-    //display delete button
-    const deleteButton = document.createElement("span");
-    deleteButton.innerText = "X";
-    li.appendChild(deleteButton);
-
-    //push to array
-    tasks.push(taskObject);
-    //clear input
-    input.value = "";
-    //save to local storage
-    saveData();
-    console.log(tasks);
-
-    //remove no tasks div
-    if (tasks.length != 0) {
-        noTasks.remove();
+        //clear input
+        input.value = "";
+        //save to local storage
+        saveData();
     }
+}
+
+//add task with add button
+button.addEventListener("click", function(){
+    inputData();
 });
 
-clearButton.addEventListener("click", function(){
-    tasks.splice(0, tasks.length);
-})
+//add task with enter key
+myInput.addEventListener('keydown', function(event) {
+    //check if key pressed is enter
+    if (event.key === 'Enter') {
+        inputData();
+    }   
+});
 
-//check and display if there are no tasks
-if (tasks.length == 0){
-    noTasks.innerHTML = "No tasks";
-} else if (tasks.length != 0) {
-        noTasks.remove();
-    }
-
+//listen for a click inside the list
 list.addEventListener("click", function(e){
+    //check if the clicked element is an <li>
     if(e.target.tagName === "LI"){
+        //toggle the "checked" class on the clicked item to mark task as completed
         e.target.classList.toggle("checked");
+        //save the updated task state to local storage
         saveData();
+    //check if the clicked element is a <span>
     } else if(e.target.tagName === "SPAN"){
+        //remove the parent <li> that contains the <span>
         e.target.parentElement.remove();
+        //save the updated task list after deletion
         saveData();
     }
 }, false);
@@ -71,4 +75,5 @@ function showTasks(){
     list.innerHTML = localStorage.getItem("data");
 }
 
+//display all tasks saved to local storage
 showTasks();
