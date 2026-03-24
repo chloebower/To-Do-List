@@ -8,19 +8,24 @@
 .container {
     width: 100%;
     min-height: 100vh;
-    background: #023535;
-    background: linear-gradient(180deg,rgba(2, 53, 53, 1) 1%, rgba(1, 89, 88, 1) 50%, rgba(250, 207, 206, 1) 100%);
     padding: 10px;
+
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+        url(icons/cosmos.jpg);
+
+    background-size: cover;
+    background-position: center;
 }
 
 .header {
     width: 100%;
     max-width: 540px;
-    background-color: #FACFCE;
+    background-color: #EDCAE3;
     margin: 100px auto 20px;
     padding: 40px 30px 70px;
     border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -4px 0px inset;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 15px 15px 10px -3px, rgba(0, 0, 0, 0.2) 0px -4px 0px inset;
 }
 
 .header h2 {
@@ -44,6 +49,7 @@
     border-radius: 30px;
     padding-left: 20px;
     margin-bottom: 25px;
+    box-shadow: rgb(204, 219, 232) 3px 3px 6px 0px inset, rgba(255, 255, 255, 0.5) -3px -3px 6px 1px inset;
 }
 
 input {
@@ -63,6 +69,22 @@ button {
     font-size: 16px;
     cursor: pointer;
     border-radius: 40px;
+
+    /* Normal "Raised" State */
+    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:active {
+    /* Pressed state */
+    transform: translateY(3px);
+    box-shadow: 0 4px 8px rgba(38, 57, 77, 0.4);
+    background: #1f5561;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 3px;
 }
 
 ul li {
@@ -75,6 +97,24 @@ ul li {
     box-shadow: #23606E 3px 10px 10px -8px;
     border-radius: 10px;
     margin: 10px;
+    animation: addTask 0.25s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+@keyframes addTask {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+ul li:hover {
+    transform: translateY(-2px);
+    box-shadow: #23606E 3px 15px 15px -8px;
 }
 
 ul li::before {
@@ -86,13 +126,26 @@ ul li::before {
     background-size: cover;
     background-position: center;
     top: 12px;
-    left: 8px;
+    left: 8px;  
 }
 
-ul li.checked {
-    color: black;
-    text-decoration: line-through;
-    text-decoration-thickness: 2px;
+ul li::after {
+    content: "";
+    position: absolute;
+    left: 50px;
+    right: 40px;
+    top: 50%;
+    height: 2px;
+    background: black;
+
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+/* animate in */
+ul li.checked::after {
+    transform: scaleX(1);
 }
 
 ul li.checked::before {
@@ -113,4 +166,24 @@ ul li span {
 
 ul li span:hover {
     background: gray;
+}
+
+ul li.removing {
+    animation: removeTask 0.3s forwards;
+}
+
+@keyframes removeTask {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+        height: 50px;
+        margin: 10px;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(50px);
+        height: 0;
+        margin: 0;
+        padding: 0;
+    }
 }

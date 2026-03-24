@@ -52,17 +52,26 @@ myInput.addEventListener('keydown', function(event) {
 list.addEventListener("click", function(e){
     //check if the clicked element is an <li>
     if(e.target.tagName === "LI"){
-        //toggle the "checked" class on the clicked item to mark task as completed
+        //toggle the "checked" class on the clicked item to mark task as completed/uncompleted
         e.target.classList.toggle("checked");
         //save the updated task state to local storage
         saveData();
-    //check if the clicked element is a <span>
+    
+    //check if the clicked element is a <span> (delete button)
     } else if(e.target.tagName === "SPAN"){
-        //remove the parent <li> that contains the <span>
-        e.target.parentElement.remove();
-        //save the updated task list after deletion
-        saveData();
-    }
+        //target parent <li> that contains this <span>
+        const li = e.target.parentElement;
+        //add the "removing" class to trigger css animation
+        li.classList.add("removing");
+
+        //delay removal to allow animation to finish
+        setTimeout(() => {
+            //remove the task from the DOM
+            li.remove();
+            //save the updated task list after deletion
+            saveData();
+        }, 300); //match animation time in css
+}
 }, false);
 
 //function to save data to local storage
